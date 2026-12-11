@@ -1,0 +1,9 @@
+{
+  "name": "korpus8-schedule",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "check": "node --check app.js && node --check engine.js && node --check flow-storage.js"
+  }
+}

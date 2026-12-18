@@ -4,6 +4,9 @@ export const WEEKS = ['numerator','denominator'];
 export const WEEK_LABEL = {both:'Каждую неделю',numerator:'Числитель',denominator:'Знаменатель'};
 export const teacherKey = name => (name || '').toLocaleLowerCase('ru').replace(/[\s.,]/g,'');
 export const roomKey = name => (name || '').toLocaleLowerCase('ru').replace(/[\s.,]/g,'').replace(/([0-9])a$/,'$1а');
+export const campusKey = lesson => String(lesson?.campus ?? '');
+export const locationCampus = lesson => String(lesson?.roomCampus ?? lesson?.campus ?? '');
+export const locationKey = lesson => roomKey(lesson?.room) ? `${locationCampus(lesson)}|${roomKey(lesson.room)}` : '';
 export const isSharedRoom = room => /спортзал|спортивн.*зал/i.test(room || '');
 export const applies = (lesson, week) => week === 'both' || lesson.week === 'both' || lesson.week === week;
 export const toMinutes = s => s.split(':').reduce((a,v,i) => a + Number(v)*(i === 0 ? 60 : 1),0);
@@ -57,6 +60,9 @@ export function validateFlow(data, candidate, existingFlows = []) {
     return flowError('unknown_lesson', `Занятие «${unknownId}» отсутствует в этом расписании.`);
   }
   const lessons = lessonIds.map(lessonId => byId.get(lessonId));
+  if (new Set(lessons.map(campusKey)).size > 1) {
+    return flowError('different_campuses', 'Расписания корпусов проверяются отдельно. Между разными расписаниями поток не создаётся.');
+  }
   if (lessons.some(lesson => typeof lesson.group !== 'string' || !lesson.group.trim())) {
     return flowError('missing_group', 'У одного из выбранных занятий не указана группа.');
   }
@@ -81,8 +87,11 @@ export function validateFlow(data, candidate, existingFlows = []) {
   if (lessons.some(lesson => weeks.some(week => !applies(lesson, week)))) {
     return flowError('inactive_week', 'Не все выбранные занятия проходят в каждую из указанных недель.');
   }
+  if (new Set(lessons.map(locationCampus).filter(Boolean)).size > 1) {
+    return flowError('different_buildings', 'В занятиях указаны разные корпуса проведения. Такой поток нельзя подтвердить.');
+  }
   const knownRooms = new Set(lessons.filter(lesson => typeof lesson.room === 'string' && lesson.room.trim())
-    .map(lesson => roomKey(lesson.room)));
+    .map(locationKey));
   if (knownRooms.size > 1) {
     return flowError('different_rooms', 'В занятиях указаны разные кабинеты. Сначала уточните место проведения; такой поток скроет накладку между кабинетами.');
   }
@@ -116,9 +125,9 @@ export function getLessonFlows(flows, lessonId, week = 'both') {
 }
 
 function logicalSignature(l) {
-  return [l.group, teacherKey(l.teacher), l.subject.trim().toLocaleLowerCase('ru'), roomKey(l.room)].join('|');
+  return [campusKey(l), l.group, teacherKey(l.teacher), l.subject.trim().toLocaleLowerCase('ru'), locationKey(l)].join('|');
 }
-export function analyzeSchedule(data, flows = []) {
+export function analyzeSchedule(data, flows = [], options = {}) {
   const lessons = data.lessons;
   const validFlows = [], invalidFlows = [], flowWarnings = [];
   if (!Array.isArray(flows)) {
@@ -142,7 +151,7 @@ export function analyzeSchedule(data, flows = []) {
     for (const type of ['teacher','room']) {
       const byEntity = new Map();
       for (const l of lessons.filter(x=>applies(x,week))) {
-        const key = type === 'teacher' ? teacherKey(l.teacher) : roomKey(l.room);
+        const key = type === 'teacher' ? teacherKey(l.teacher) : locationKey(l);
         if (!key) continue;
         const bucket = `${key}|${l.day}`;
         if (!byEntity.has(bucket)) byEntity.set(bucket,[]);
@@ -152,6 +161,7 @@ export function analyzeSchedule(data, flows = []) {
         const edges = new Map();
         for(let i=0;i<bucket.length;i++) for(let j=i+1;j<bucket.length;j++) {
           const a=bucket[i], b=bucket[j];
+          if (options.crossCampusOnly && campusKey(a) === campusKey(b)) continue;
           if (logicalSignature(a) === logicalSignature(b)) continue;
           if (toMinutes(a.start) >= toMinutes(b.end) || toMinutes(b.start) >= toMinutes(a.end)) continue;
           // Only the edge inside this confirmed stream disappears. Both lessons
@@ -172,7 +182,8 @@ export function analyzeSchedule(data, flows = []) {
           const end=items.map(x=>x.end).sort()[0];
           const entity=type==='teacher'?items[0].teacher:items[0].room;
           const kind=type==='room'&&isSharedRoom(entity)?'shared':type;
-          perWeek.push({type:kind,entity,entityKey:type==='teacher'?teacherKey(entity):roomKey(entity),day:items[0].day,period:items[0].period,start,end,weeks:[week],lessonIds:ids.sort(),lessons:items});
+          const campuses=[...new Set(items.map(campusKey))].sort();
+          perWeek.push({type:kind,entity,entityKey:type==='teacher'?teacherKey(entity):locationKey(items[0]),roomCampus:type==='teacher'?null:locationCampus(items[0]),campuses,crossCampus:campuses.length>1,day:items[0].day,period:items[0].period,start,end,weeks:[week],lessonIds:ids.sort(),lessons:items});
         }
       }
     }

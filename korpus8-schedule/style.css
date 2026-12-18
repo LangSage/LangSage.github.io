@@ -69,3 +69,37 @@
  .flow-list{padding:0}.flow-card{break-inside:avoid}.flow-badge{font-size:8pt}.flow-status{margin:8px 0 12px;padding:10px;font-size:9pt}
  .flow-members{grid-template-columns:1fr 1fr}.flow-member,.flow-member small,.flow-card-heading p,.flow-card-footer{font-size:9pt}
 }
+
+/* Independent campus navigation and explicit week halves */
+.campus-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;background:#e8eef6;border-radius:10px;margin:0 0 25px}
+.campus-tab{border:1px solid transparent;background:transparent;color:#617794;border-radius:7px;min-height:44px;padding:9px 5px;font:inherit;font-weight:650;font-size:.88rem;white-space:nowrap;cursor:pointer}
+.campus-tab.active{background:#fff;border-color:#c3d4e8;color:#214e7b;box-shadow:0 2px 6px #1939570b}
+.campus-tab:hover{background:#f6f9fd}.campus-tab:focus-visible{outline:3px solid #6f9ee4;outline-offset:2px}
+.cross-nav{margin-top:17px;border-top:1px solid #dfe6ef;padding-top:18px;border-radius:0 0 7px 7px}
+.whole-week-stack{display:flex;flex-direction:column;gap:8px;min-width:0}
+.whole-week-label{color:#7b8b9e;font-size:.75rem;line-height:1.35;padding:0 2px 3px}
+.week-stack{display:grid;grid-template-rows:1fr 1fr;gap:7px;flex:1;min-width:0}
+.week-half{display:flex;flex-direction:column;gap:7px;min-width:0;padding:7px 5px;border:1px solid #dbe5f3;border-radius:6px;background:#f3f7fd}
+.week-half.denominator{border-color:#e4dcf0;background:#f8f5fc}
+.half-label{font-size:.77rem;font-weight:700;color:#47709d;padding:0 2px;line-height:1.35}
+.denominator>.half-label{color:#7b5d9b}.empty-half{color:#9aabba;font-size:.8rem;min-height:60px;display:flex;align-items:center;justify-content:center;text-align:center}
+.week-half .lesson-card{margin:0}.list-lesson-stack>.week-stack,.list-lesson-stack>.whole-week-stack{grid-column:1/-1}
+.list-lesson-stack .whole-week-stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.list-lesson-stack .whole-week-label{grid-column:1/-1}.list-lesson-stack .week-half{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-content:start}
+.list-lesson-stack .half-label,.list-lesson-stack .empty-half{grid-column:1/-1}
+.lesson-card.missing-teacher{border-style:dashed;border-color:#d6b574;background:#fffaf0}
+.cross-summary{padding:24px 24px 2px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.cross-summary strong{display:block;color:#264e75;font-size:1.1rem;margin:6px 0 9px}.cross-summary p{margin:0;color:#627891;font-size:.875rem;line-height:1.7;max-width:680px}
+.cross-summary .source-actions{margin-top:10px}.cross-summary .cross-warning{width:100%;color:#91682d;background:#fff7e7;padding:11px 14px;border:1px solid #e8d4a9;border-radius:7px}
+.campus-badge{display:inline-flex;font-size:.72rem;line-height:1.5;color:#516c8b;background:#edf2f8;border:1px solid #dce5ef;border-radius:4px;padding:2px 5px;margin-bottom:6px}
+.location-assumption{display:block;font-size:.76rem;color:#7a8ba1;margin-top:5px;line-height:1.45}
+.source-issues{display:grid;gap:10px}.source-issue{border:1px solid #e4d7b6;background:#fffaf0;border-radius:7px;padding:12px 14px;color:#7c6030;font-size:.875rem;line-height:1.65}.source-issue p{margin:0 0 8px;white-space:pre-wrap}
+@media(max-width:900px){
+ .sidebar{overflow:visible}.campus-switch{width:270px;max-width:100%;margin:0 0 8px}.campus-tab{min-height:40px;padding:6px 12px}.main-nav{overflow-x:auto;max-width:100%;width:100%;padding-bottom:2px}.nav-button{flex-shrink:0;white-space:nowrap}.cross-nav{border-top:0;border-left:1px solid #dfe6ef;margin:0 0 0 5px;padding-top:10px;border-radius:0 7px 7px 0}
+}
+@media(max-width:600px){
+ .topbar .brand strong{font-size:1rem}.top-actions .button{font-size:.76rem;padding:8px}.campus-switch{width:100%;margin-bottom:7px}.campus-tab{min-height:40px;font-size:.875rem}.cross-summary{padding:18px 15px 2px;gap:12px}.cross-summary strong{font-size:1rem}.cross-summary p{font-size:.83rem}.campus-badge{font-size:.75rem}.week-half{padding:7px 5px}.list-lesson-stack .whole-week-stack,.list-lesson-stack .week-half{grid-template-columns:minmax(0,1fr)}.half-label,.whole-week-label{font-size:.78rem}
+}
+@media print{
+ .week-stack{gap:4px}.week-half{padding:4px;gap:4px}.half-label,.whole-week-label,.campus-badge{font-size:7pt}.empty-half{min-height:28px;font-size:7pt}.cross-summary{padding:0 0 12px}.cross-summary .source-actions{display:none}.source-issues{gap:6px}.source-issue{break-inside:avoid}.whole-week-stack{gap:4px}
+}

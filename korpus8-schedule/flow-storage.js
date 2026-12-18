@@ -11,7 +11,7 @@
  * Apply returned flows to UI state only after saveFlows returns ok:true.
  * Import is a pure preview/validation step; persist its complete merged result once.
  */
-import {validateFlow} from './engine.js';
+import {validateFlow} from './engine.js?v=20261218.1';
 
 export const FLOW_STORAGE_FORMAT = 'schedule-flows';
 export const FLOW_STORAGE_VERSION = 1;
@@ -92,13 +92,15 @@ export function flowDatasetFingerprint(data) {
     requireThat(isObject(l) && typeof l.id==='string' && l.id.length>0 && !ids.has(l.id), 'DATASET_INVALID', 'В расписании отсутствуют или повторяются идентификаторы занятий.');
     ids.add(l.id);
   }
+  const fields=data.lessons.some(l=>l.campus!==undefined || l.roomCampus!==undefined)
+    ? [...CRITICAL_FIELDS,'campus','roomCampus'] : CRITICAL_FIELDS;
   const records=[...data.lessons].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)
-    .map(l=>CRITICAL_FIELDS.map(key=>l[key] ?? null));
+    .map(l=>fields.map(key=>l[key] ?? null));
   return `sha256:${sha256(JSON.stringify(records))}`;
 }
 
 export function flowStorageKey(data) {
-  const source=JSON.stringify([data?.source?.name ?? '',data?.source?.semester ?? '']);
+  const source=JSON.stringify([data?.source?.storageSourceName ?? data?.source?.name ?? '',data?.source?.semester ?? '']);
   return `schedule-flows:v1:${sha256(source)}`;
 }
 function context(data) { return {dataset:flowDatasetFingerprint(data),storageKey:flowStorageKey(data)}; }

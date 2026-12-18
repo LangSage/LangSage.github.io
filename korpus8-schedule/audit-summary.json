@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-18",
+  "sources": {
+    "8": {
+      "pages": 20,
+      "sha256": "2f9e6c389a41f442f898bc671769a7d9cf9b3d1c1929c3a8ab59c58969f20980",
+      "validation": {
+        "groups": 20,
+        "teachers": 37,
+        "lessons": 450,
+        "independentGeometryChecks": 450,
+        "independentFieldChecks": 450,
+        "mismatches": 0,
+        "missingRooms": 46,
+        "visualPages": [
+          1,
+          13,
+          14,
+          19
+        ],
+        "method": "All teacher occurrences, cell borders, day/period/week/subgroup, subjects, rooms and printed times independently verified with PyMuPDF words and drawing geometry; changed pages visually inspected."
+      }
+    },
+    "9": {
+      "pages": 19,
+      "sha256": "df9c9ea3f690633a51b4616e34f7feec696079f66c9cb1e07278d4441552cded",
+      "validation": {
+        "groups": 19,
+        "teachers": 58,
+        "lessons": 415,
+        "independentGeometryChecks": 415,
+        "independentFieldChecks": 415,
+        "mismatches": 0,
+        "sourceCharactersChecked": 23414,
+        "assignmentEdgesChecked": 1660,
+        "missingTeachers": 10,
+        "missingRooms": 45,
+        "visualPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "failureCounts": {
+          "textMismatches": 0,
+          "uncoveredChars": 0,
+          "overlappingChars": 0,
+          "globalTeacherDifferences": 0,
+          "boundaryMismatches": 0,
+          "geometryMismatches": 0,
+          "timeLabelMismatches": 0,
+          "roomFieldMismatches": 0,
+          "campusFieldMismatches": 0,
+          "timeFieldMismatches": 0,
+          "groupFieldMismatches": 0
+        },
+        "method": "Independent MuPDF character coverage, black grid edges, teacher/group/day/period/week/subgroup/room/building/time checks; all 19 pages visually inspected."
+      }
+    }
+  },
+  "primary": {
+    "8": {
+      "lessons": 450,
+      "groups": 20,
+      "teachers": 37,
+      "missingTeacher": 0,
+      "missingRoom": 46,
+      "eventCounts": {
+        "teacher": 49,
+        "room": 44,
+        "shared": 13
+      },
+      "rawPairCounts": {
+        "teacher": 49,
+        "room": 44,
+        "shared": 30
+      },
+      "pairWeekCounts": {
+        "teacher": 88,
+        "room": 78,
+        "shared": 60
+      },
+      "teachersWithConflicts": [
+        "Гришаков А.С.",
+        "Ершов М.В.",
+        "Жаркова Н.Н.",
+        "Кожевникова А.И.",
+        "Кулакова Е.Ю.",
+        "Левина Е.В.",
+        "Марущак О.В.",
+        "Можаев А.А.",
+        "Покормяко Е.М.",
+        "Семенова А.В.",
+        "Сизяков И.А.",
+        "Синкевич Е.А.",
+        "Чепурная А.Н."
+      ],
+      "logicalDuplicatePairsIgnored": 0,
+      "nonSimultaneousComponents": 0
+    },
+    "9": {
+      "lessons": 415,
+      "groups": 19,
+      "teachers": 58,
+      "missingTeacher": 10,
+      "missingRoom": 45,
+      "eventCounts": {
+        "teacher": 4,
+        "room": 6,
+        "shared": 12
+      },
+      "rawPairCounts": {
+        "teacher": 4,
+        "room": 6,
+        "shared": 16
+      },
+      "pairWeekCounts": {
+        "teacher": 8,
+        "room": 11,
+        "shared": 27
+      },
+      "teachersWithConflicts": [
+        "Кущ Н.В.",
+        "Самошкин А.А.",
+        "Томашевская Т.Э."
+      ],
+      "logicalDuplicatePairsIgnored": 0,
+      "nonSimultaneousComponents": 0
+    }
+  },
+  "supplementary": {
+    "lessons": 865,
+    "groups": 39,
+    "teachers": 68,
+    "missingTeacher": 10,
+    "missingRoom": 91,
+    "eventCounts": {
+      "teacher": 5,
+      "room": 7,
+      "shared": 7
+    },
+    "rawPairCounts": {
+      "teacher": 5,
+      "room": 7,
+      "shared": 34
+    },
+    "pairWeekCounts": {
+      "teacher": 7,
+      "room": 9,
+      "shared": 68
+    },
+    "teachersWithConflicts": [
+      "Волкова Е.Ю.",
+      "Семенова А.В.",
+      "Степанян А.А."
+    ],
+    "logicalDuplicatePairsIgnored": 0,
+    "nonSimultaneousComponents": 0
+  },
+  "groupSlotOverlaps": 0,
+  "fedotov": {
+    "assignments": 16,
+    "teacherConflicts": 0,
+    "roomConflicts": 0,
+    "mondayTransitionMinutes": 5
+  },
+  "verification": {
+    "date": "2026-12-18",
+    "allPassed": true,
+    "scopeComparisons": {
+      "8": {
+        "events": 106,
+        "identicalToIndependentAudit": true
+      },
+      "9": {
+        "events": 22,
+        "identicalToIndependentAudit": true
+      },
+      "cross": {
+        "events": 19,
+        "identicalToIndependentAudit": true
+      }
+    },
+    "groups": 39,
+    "assignments": 865,
+    "pdfPages": 39,
+    "engineRegressionTestsPassed": 17,
+    "sourceOmissionsRetained": true
+  }
+}

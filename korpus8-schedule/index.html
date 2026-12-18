@@ -2,31 +2,36 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Расписание корпуса 8: матрицы всех групп и преподавателей, числитель и знаменатель, проверка накладок.">
+  <meta name="description" content="Расписания корпусов 8 и 9: отдельные матрицы групп и преподавателей, числитель и знаменатель, накладки и потоки.">
   <meta name="theme-color" content="#183c68">
-  <title>Матрица расписания · Корпус 8</title>
+  <title>Матрица расписания · Корпуса 8 и 9</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=20261218.1">
 </head>
 <body>
 <header class="topbar">
- <a href="#groups" class="brand" aria-label="Корпус 8 — главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><strong>Корпус 8</strong><small>Матрица расписания</small></span></a>
- <div class="top-actions"><a class="button quiet" href="./source.pdf" target="_blank" rel="noopener">Исходный PDF</a><button class="button quiet" id="print-button">Печать</button></div>
+ <a href="#groups" class="brand" aria-label="Матрица расписания — главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><strong>Корпуса 8 и 9</strong><small>Матрица расписания</small></span></a>
+ <div class="top-actions"><a class="button quiet" id="top-source-link" href="./sources/corpus-8.pdf" target="_blank" rel="noopener">PDF · корпус 8</a><button class="button quiet" id="print-button">Печать</button></div>
 </header>
 <div class="app-layout">
  <aside class="sidebar">
-  <p class="sidebar-label">РАСПИСАНИЕ</p>
+  <div class="campus-switch" role="group" aria-label="Выбор корпуса">
+   <button class="campus-tab active" data-campus="8" aria-pressed="true">Корпус 8</button>
+   <button class="campus-tab" data-campus="9" aria-pressed="false">Корпус 9</button>
+  </div>
+  <p class="sidebar-label" id="sidebar-campus-label">Корпус 8</p>
   <nav class="main-nav" aria-label="Разделы">
    <button data-view="groups" class="nav-button active"><span class="nav-icon" aria-hidden="true">▦</span>Группы <span class="nav-count" id="group-nav-count"></span></button>
    <button data-view="teachers" class="nav-button"><span class="nav-icon" aria-hidden="true">◫</span>Преподаватели <span class="nav-count" id="teacher-nav-count"></span></button>
    <button data-view="conflicts" class="nav-button"><span class="nav-icon" aria-hidden="true">!</span>Накладки <span class="nav-count issue-count" id="conflict-nav-count"></span></button>
    <button data-view="flows" class="nav-button"><span class="nav-icon" aria-hidden="true">⋈</span>Потоки <span class="nav-count flow-count" id="flow-nav-count">0</span></button>
    <button data-view="source" class="nav-button"><span class="nav-icon" aria-hidden="true">≡</span>Данные и правила</button>
+   <button data-view="cross" class="nav-button cross-nav"><span class="nav-icon" aria-hidden="true">↔</span>Между корпусами <span class="nav-count" id="cross-nav-count"></span></button>
   </nav>
   <div class="sidebar-note"><span class="mini-label">2 полугодие</span><strong>2026–2027</strong><p>Верхняя половина — числитель.<br>Нижняя — знаменатель.</p><div class="legend-pills"><span class="week-badge numerator">Ч</span><span class="week-badge denominator">З</span><span>Чередование недель</span></div></div>
  </aside>
  <main id="main">
-  <div class="page-heading"><div><p class="eyebrow">2 ПОЛУГОДИЕ · 2026–2027</p><h1 id="page-title">Матрица расписания</h1><p id="page-description">Все группы, преподаватели и пересечения в одном месте.</p></div><div class="review-stamp"><span aria-hidden="true">✓</span>По расписанию корпуса 8<br><small>20 страниц исходника</small></div></div>
+  <div class="page-heading"><div><p class="eyebrow" id="active-campus-label">КОРПУС 8 · 2 ПОЛУГОДИЕ 2026–2027</p><h1 id="page-title">Матрица расписания</h1><p id="page-description">Все группы, преподаватели и пересечения в одном месте.</p></div><div class="review-stamp" id="review-stamp"><span aria-hidden="true">✓</span>По расписанию корпуса 8<br><small>20 страниц исходника</small></div></div>
   <div id="loading" class="loading" role="status">Загружаем расписание…</div>
   <div id="app-content" hidden>
    <section id="stats" class="stats" aria-label="Сводка расписания"></section>
@@ -38,13 +43,13 @@
     </div>
     <div id="view-content"></div>
    </section>
-   <footer class="page-footer"><span>Накладки проверяются отдельно для каждой недели.</span><button class="text-button" data-view="source">Как устроена проверка</button></footer>
+   <footer class="page-footer"><span>Накладки выбранного корпуса проверяются отдельно для каждой недели.</span><button class="text-button" data-view="source">Как устроена проверка</button></footer>
   </div>
  </main>
 </div>
 <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><div><span class="eyebrow" id="dialog-eyebrow">ЗАНЯТИЕ</span><h2 id="dialog-title"></h2></div><button class="close-button" id="close-dialog" aria-label="Закрыть">×</button></div><div id="dialog-content"></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <input type="file" id="import-flows-file" accept="application/json,.json" hidden>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=20261218.1"></script>
 </body>
 </html>
